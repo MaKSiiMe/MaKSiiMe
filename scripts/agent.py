@@ -21,6 +21,9 @@ def svg_open(w, h, font, extra=""):
             ".pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}"
             ".gone{animation:go .01s linear forwards}@keyframes go{to{opacity:0}}"
             ".grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:gr .8s ease forwards}@keyframes gr{to{transform:scaleX(1)}}"
+            ".pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:po .35s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes po{to{transform:scale(1)}}"
+            ".spin{display:inline-block;animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}"
+            "@keyframes dr{to{stroke-dashoffset:0}}"
             + extra + "</style>")
 
 
@@ -35,18 +38,59 @@ AG = {"bg": "#0f1115", "panel": "#171a21", "border": "#2a2f3a", "fg": "#d4d7dd",
       "title": "#ffffff", "accent": "#5eead4", "accent2": "#a78bfa", "ok": "#4ade80", "warn": "#fbbf24"}
 
 
-def agent_user(y, text, d):
+_uid = [0]
+
+
+def window(t0, t1):
+    """Style d'un élément visible seulement entre t0 et t1 (secondes)."""
+    return f'style="opacity:0;animation:fi .01s linear {t0:.2f}s forwards, go .01s linear {t1:.2f}s forwards"'
+
+
+def agent_user(y, text, d, cps=40):
+    """La commande de l'utilisateur, tapée lettre par lettre : un cache de la couleur du fond
+    glisse vers la droite par pas d'un caractère (CSS pur, steps())."""
     p = AG
-    return (f'<g {fade(d)}><rect x="20" y="{y - 17}" width="{W - 40}" height="26" rx="6" fill="{p["panel"]}"/>'
+    _uid[0] += 1
+    u = _uid[0]
+    n = len(text)
+    cw = 8.4
+    t = d + .15
+    x0 = 34 + 2 * cw                      # après « › »
+    return (f'<style>.k{u}{{animation:k{u} {max(n / cps, .05):.2f}s steps({n}) {t:.2f}s forwards}}'
+            f'@keyframes k{u}{{to{{transform:translateX({n * cw:.1f}px)}}}}</style>'
+            f'<g {fade(d)}><rect x="20" y="{y - 17}" width="{W - 40}" height="26" rx="6" fill="{p["panel"]}"/>'
             f'<rect x="20" y="{y - 17}" width="3" height="26" fill="{p["accent2"]}"/>'
-            f'<text x="34" y="{y}"><tspan fill="{p["accent2"]}" font-weight="bold">› </tspan><tspan fill="{p["title"]}">{esc(text)}</tspan></text></g>')
+            f'<text x="34" y="{y}"><tspan fill="{p["accent2"]}" font-weight="bold">› </tspan><tspan fill="{p["title"]}">{esc(text)}</tspan></text>'
+            f'<rect class="k{u}" x="{x0:.1f}" y="{y - 15}" width="{n * cw + 24:.1f}" height="22" fill="{p["panel"]}"/></g>')
 
 
-def agent_tool(y, call, arg, result, d):
+def agent_tool(y, call, arg, result, d, wait=.4):
+    """Appel d'outil : la ligne, un indicateur qui tourne, puis le résultat."""
     p = AG
     return (f'<g {fade(d)}><text x="24" y="{y}"><tspan fill="{p["ok"]}">● </tspan><tspan fill="{p["title"]}" font-weight="bold">{esc(call)}</tspan>'
-            f'<tspan fill="{p["muted"]}">({esc(arg)})</tspan></text>'
-            f'<text x="44" y="{y + 19}" fill="{p["muted"]}" font-size="13">⎿  {esc(result)}</text></g>')
+            f'<tspan fill="{p["muted"]}">({esc(arg)})</tspan></text></g>'
+            f'<g {window(d + .05, d + wait)}><text x="44" y="{y + 19}" font-size="13" fill="{p["warn"]}"><tspan class="spin">✻</tspan> running…</text></g>'
+            f'<text {fade(d + wait)} x="44" y="{y + 19}" fill="{p["muted"]}" font-size="13">⎿  {esc(result)}</text>')
+
+
+def count_up(x, y, value, fmt, color, d, size=24):
+    """Un nombre qui défile jusqu'à sa valeur : 5 étapes, une seule animation par étape
+    (paliers en pourcentage), pour qu'aucune étape ne se superpose à la suivante."""
+    steps = [.12, .35, .6, .85, 1]
+    slot, n = .09, len(steps)
+    total = slot * n
+    _uid[0] += 1
+    u = _uid[0]
+    css, out = [], []
+    for k, f in enumerate(steps):
+        a0, a1 = 100 * k / n, 100 * (k + 1) / n
+        if k < n - 1:
+            kf = f"0%,{a0:.2f}%{{opacity:0}}{a0 + .01:.2f}%,{a1 - .5:.2f}%{{opacity:1}}{a1 - .49:.2f}%,100%{{opacity:0}}"
+        else:
+            kf = f"0%,{a0:.2f}%{{opacity:0}}{a0 + .01:.2f}%,100%{{opacity:1}}"
+        css.append(f"@keyframes n{u}x{k}{{{kf}}}.n{u}x{k}{{opacity:0;animation:n{u}x{k} {total:.2f}s linear {d:.2f}s forwards}}")
+        out.append(f'<text class="n{u}x{k}" x="{x}" y="{y}" font-size="{size}" font-weight="bold" fill="{color}">{esc(fmt(round(value * f)))}</text>')
+    return "<style>" + "".join(css) + "</style>" + "".join(out)
 
 
 P = dict(AG, err="#f87171", sky="#38bdf8", pink="#f472b6", slate="#94a3b8",
@@ -133,8 +177,9 @@ def session(prof):
     b, y = [], 76
     b.append(agent_user(y, "who is maksiime?", .2))
     y += 36
-    b.append(agent_tool(y, "Read", "CV_Maxime_Truel.pdf", "1 page · education, experience, projects", .6))
-    b.append(agent_tool(y + 46, "Bash", "gh api users/MaKSiiMe", f"{fr(prof['contributions'])} contributions this year · {prof['public_repos']} public repos", 1.0))
+    b.append(f'<g {window(.75, 1.25)}><text x="24" y="{y}" fill="{P["warn"]}"><tspan class="spin">✻</tspan> Thinking…</text></g>')
+    b.append(agent_tool(y, "Read", "CV_Maxime_Truel.pdf", "1 page · education, experience, projects", 1.25))
+    b.append(agent_tool(y + 46, "Bash", "gh api users/MaKSiiMe", f"{fr(prof['contributions'])} contributions this year · {prof['public_repos']} public repos", 1.6))
     y += 100
     rows = [[(ME["name"], P["title"], True), (" — ", P["muted"]), (ME["title"], P["accent"], True)],
             [("▸ ", P["muted"]), (ME["school"], P["fg"])],
@@ -142,9 +187,9 @@ def session(prof):
             [("▸ ", P["muted"]), ("builds RL / computer-vision agents, real-time apps, and runs a GitOps homelab", P["fg"])],
             [("● ", P["ok"], True), ("open to work", P["ok"], True), (" — " + ME["looking"], P["fg"])]]
     for i, r in enumerate(rows):
-        b.append(line(24, y + i * 23, r, 1.5 + i * .15))
+        b.append(line(24, y + i * 23, r, 2.15 + i * .15))
     y += len(rows) * 23 + 14
-    b.append(f'<text {fade(2.4)} x="24" y="{y}" fill="{P["muted"]}" font-size="12.5">↓ pick a command below, or scroll: the session continues</text>')
+    b.append(f'<text {fade(3.0)} x="24" y="{y}" fill="{P["muted"]}" font-size="12.5">↓ pick a command below, or scroll: the session continues<tspan class="blink" fill="{P["accent"]}"> ▌</tspan></text>')
     return card(y + 20, "\n".join(b), header=True)
 
 
@@ -166,14 +211,16 @@ def stats(prof):
     y += 38
     b.append(agent_tool(y, "Bash", "gh api graphql --query contributions,languages", "ok · 1 call", .4))
     y += 56
-    tiles = [("contributions", fr(prof["contributions"]), P["accent"]), ("current streak", f'{prof["streak"]} d', P["warn"]),
-             ("best streak", f'{prof["longest"]} d', P["pink"]), ("pull requests", fr(prof["prs"]), P["sky"]), ("public repos", str(prof["public_repos"]), P["accent2"])]
+    days_fmt = lambda n: f"{n} d"
+    tiles = [("contributions", prof["contributions"], fr, P["accent"]), ("current streak", prof["streak"], days_fmt, P["warn"]),
+             ("best streak", prof["longest"], days_fmt, P["pink"]), ("pull requests", prof["prs"], fr, P["sky"]),
+             ("public repos", prof["public_repos"], str, P["accent2"])]
     tw = (W - 48 - 4 * 10) / 5
-    for i, (k, v, c) in enumerate(tiles):
+    for i, (k, v, fmt, c) in enumerate(tiles):
         x = 24 + i * (tw + 10)
-        b.append(f'<g {fade(.7 + i * .08)}><rect x="{x}" y="{y}" width="{tw}" height="64" rx="8" fill="{P["panel"]}" stroke="{P["border"]}"/>'
-                 f'<text x="{x + 12}" y="{y + 22}" font-size="11.5" fill="{P["muted"]}">{esc(k)}</text>'
-                 f'<text x="{x + 12}" y="{y + 50}" font-size="24" font-weight="bold" fill="{c}">{esc(v)}</text></g>')
+        b.append(f'<g {fade(.9 + i * .08)}><rect x="{x}" y="{y}" width="{tw}" height="64" rx="8" fill="{P["panel"]}" stroke="{P["border"]}"/>'
+                 f'<text x="{x + 12}" y="{y + 22}" font-size="11.5" fill="{P["muted"]}">{esc(k)}</text></g>')
+        b.append(count_up(x + 12, y + 50, v, fmt, c, 1.0 + i * .08))
     y += 88
     days = prof["days"][-26 * 7:]
     peak = max((c for _, c in days), default=1) or 1
@@ -183,7 +230,7 @@ def stats(prof):
     for i, (_, c) in enumerate(days):
         k = i + off
         col, row = k // 7, k % 7
-        b.append(f'<rect {fade(1.2 + col * .03)} x="{24 + col * 15}" y="{y + 12 + row * 15}" width="12" height="12" rx="2" fill="{P["levels"][level(c, peak)]}"/>')
+        b.append(f'<rect class="pop" style="animation-delay:{1.4 + col * .035 + row * .01:.2f}s" x="{24 + col * 15}" y="{y + 12 + row * 15}" width="12" height="12" rx="2" fill="{P["levels"][level(c, peak)]}"/>')
     lx = 24 + 27 * 15 + 30
     b.append(f'<text {fade(1.3)} x="{lx}" y="{y}" fill="{P["muted"]}" font-size="12.5">languages · public repos</text>')
     cols = [P["accent"], P["warn"], P["pink"], P["sky"], P["accent2"]]
@@ -229,7 +276,7 @@ def projects_list(prof):
     for i, pr in enumerate(PROJECTS):
         r = by.get(pr["repo"]) if pr["repo"] else None
         when = ago(r["pushedAt"]) if r else "private repo"
-        b.append(f'<g {fade(.7 + i * .12)}><text x="24" y="{y}"><tspan fill="{STATUS_COL[pr["status"]]}">● </tspan>'
+        b.append(f'<g {fade(.9 + i * .12)}><text x="24" y="{y}"><tspan fill="{STATUS_COL[pr["status"]]}" class="{"pulse" if pr["status"] == "live" else ""}">● </tspan>'
                  f'<tspan fill="{P["title"]}" font-weight="bold">{esc(pr["name"].ljust(23))}</tspan><tspan fill="{P["fg"]}">{esc(pr["short"])}</tspan></text>'
                  f'<text x="{W - 22}" y="{y}" text-anchor="end" font-size="12" fill="{P["muted"]}">{esc(pr["status"])} · {esc(when)}</text></g>')
         y += 26
@@ -244,7 +291,7 @@ def project(pr, prof):
     o = [svg_open(w, 200, MONO), f'<rect x=".5" y=".5" width="{w - 1}" height="199" rx="12" fill="{P["bg"]}" stroke="{P["border"]}"/>',
          f'<text {fade(.1)} x="18" y="30"><tspan fill="{P["ok"]}">● </tspan><tspan fill="{P["title"]}" font-weight="bold">Read</tspan>'
          f'<tspan fill="{P["muted"]}">({esc(pr["slug"])}/README.md)</tspan></text>',
-         f'<text {fade(.2)} x="{w - 18}" y="30" text-anchor="end" font-size="12" fill="{STATUS_COL[pr["status"]]}">● {esc(pr["status"])}</text>',
+         f'<text {fade(.2)} x="{w - 18}" y="30" text-anchor="end" font-size="12" fill="{STATUS_COL[pr["status"]]}"><tspan class="{"pulse" if pr["status"] == "live" else ""}">●</tspan> {esc(pr["status"])}</text>',
          f'<text {fade(.3)} x="18" y="60" font-size="15" font-weight="bold" fill="{P["accent"]}">{esc(pr["name"])}</text>',
          f'<text {fade(.35)} x="18" y="82" font-size="12" fill="{P["fg"]}">{esc(pr["what"][:56])}</text>']
     for i, f in enumerate(pr["facts"]):
@@ -285,7 +332,8 @@ def career(prof):
                  f'<tspan fill="{P["accent2"]}">{esc(when.ljust(11))}</tspan><tspan fill="{P["title"]}" font-weight="bold">{esc(what)}</tspan></text>'
                  f'<text x="{24 + 13 * 8.4}" y="{y + 19}" font-size="12.5" fill="{P["muted"]}">{esc(det)}</text></g>')
         if i < len(CAREER) - 1:
-            b.append(f'<line x1="29" y1="{y + 7}" x2="29" y2="{y + 30}" stroke="{P["border"]}"/>')
+            b.append(f'<line x1="29" y1="{y + 7}" x2="29" y2="{y + 30}" stroke="{P["accent2"]}" stroke-opacity=".6" '
+                     f'style="stroke-dasharray:23;stroke-dashoffset:23;animation:dr .25s ease {.9 + i * .2:.2f}s forwards"/>')
         y += 44
     return card(y - 4, "\n".join(b))
 
@@ -303,7 +351,7 @@ def now(act):
         b.append(f'<g {fade(.7 + i * .15)}><text x="24" y="{y}"><tspan fill="{P["accent"]}" font-weight="bold">{esc(d["name"].ljust(16))}</tspan>'
                  f'<tspan fill="{P["muted"]}">{esc(d["lang"])}</tspan></text>')
         for k, n in enumerate(d["days"]):
-            b.append(f'<rect x="{300 + k * 14}" y="{y - 11}" width="11" height="11" rx="2" fill="{P["levels"][level(n, peak)]}"/>')
+            b.append(f'<rect class="pop" style="animation-delay:{1.0 + i * .15 + k * .04:.2f}s" x="{300 + k * 14}" y="{y - 11}" width="11" height="11" rx="2" fill="{P["levels"][level(n, peak)]}"/>')
         b.append(f'<text x="{300 + 14 * 14 + 10}" y="{y}" font-size="12.5" fill="{P["fg"]}">{d["total"]} commits</text>'
                  f'<text x="{W - 22}" y="{y}" text-anchor="end" font-size="12" fill="{P["muted"]}">{esc(d["when"])}</text>'
                  f'<text x="44" y="{y + 19}" font-size="12.5" fill="{P["muted"]}">⎿  {esc(d["msg"][:88])}</text></g>')

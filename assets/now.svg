@@ -1,53 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" font-family="'JetBrains Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="14"><style>text{white-space:pre}.f{opacity:0;animation:fi .3s ease forwards}@keyframes fi{to{opacity:1}}.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}.gone{animation:go .01s linear forwards}@keyframes go{to{opacity:0}}.grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:gr .8s ease forwards}@keyframes gr{to{transform:scaleX(1)}}.spin{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" font-family="'JetBrains Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="14"><style>text{white-space:pre}.f{opacity:0;animation:fi .3s ease forwards}@keyframes fi{to{opacity:1}}.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}.gone{animation:go .01s linear forwards}@keyframes go{to{opacity:0}}.grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:gr .8s ease forwards}@keyframes gr{to{transform:scaleX(1)}}.pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:po .35s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes po{to{transform:scale(1)}}.spin{display:inline-block;animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}@keyframes dr{to{stroke-dashoffset:0}}.spin{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}</style>
 <rect x=".5" y=".5" width="899" height="269" rx="12" fill="#0f1115" stroke="#2a2f3a"/>
-<g class="f" style="animation-delay:0.10s"><rect x="20" y="17" width="860" height="26" rx="6" fill="#171a21"/><rect x="20" y="17" width="3" height="26" fill="#a78bfa"/><text x="34" y="34"><tspan fill="#a78bfa" font-weight="bold">› </tspan><tspan fill="#ffffff">/now</tspan></text></g>
-<g class="f" style="animation-delay:0.40s"><text x="24" y="72"><tspan fill="#4ade80">● </tspan><tspan fill="#ffffff" font-weight="bold">Bash</tspan><tspan fill="#7d8590">(git log --all-repos --since=2.weeks)</tspan></text><text x="44" y="91" fill="#7d8590" font-size="13">⎿  108 commits in 14 days · 3 active repos</text></g>
+<style>.k14{animation:k14 0.10s steps(4) 0.25s forwards}@keyframes k14{to{transform:translateX(33.6px)}}</style><g class="f" style="animation-delay:0.10s"><rect x="20" y="17" width="860" height="26" rx="6" fill="#171a21"/><rect x="20" y="17" width="3" height="26" fill="#a78bfa"/><text x="34" y="34"><tspan fill="#a78bfa" font-weight="bold">› </tspan><tspan fill="#ffffff">/now</tspan></text><rect class="k14" x="50.8" y="19" width="57.6" height="22" fill="#171a21"/></g>
+<g class="f" style="animation-delay:0.40s"><text x="24" y="72"><tspan fill="#4ade80">● </tspan><tspan fill="#ffffff" font-weight="bold">Bash</tspan><tspan fill="#7d8590">(git log --all-repos --since=2.weeks)</tspan></text></g><g style="opacity:0;animation:fi .01s linear 0.45s forwards, go .01s linear 0.80s forwards"><text x="44" y="91" font-size="13" fill="#fbbf24"><tspan class="spin">✻</tspan> running…</text></g><text class="f" style="animation-delay:0.80s" x="44" y="91" fill="#7d8590" font-size="13">⎿  108 commits in 14 days · 3 active repos</text>
 <g class="f" style="animation-delay:0.70s"><text x="24" y="132"><tspan fill="#5eead4" font-weight="bold">homelab         </tspan><tspan fill="#7d8590">—</tspan></text>
-<rect x="300" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="314" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
-<rect x="328" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="342" y="121" width="11" height="11" rx="2" fill="#134e4a"/>
-<rect x="356" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
-<rect x="370" y="121" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="384" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
-<rect x="398" y="121" width="11" height="11" rx="2" fill="#14b8a6"/>
-<rect x="412" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="426" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
-<rect x="440" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
-<rect x="454" y="121" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="468" y="121" width="11" height="11" rx="2" fill="#134e4a"/>
-<rect x="482" y="121" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.00s" x="300" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
+<rect class="pop" style="animation-delay:1.04s" x="314" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
+<rect class="pop" style="animation-delay:1.08s" x="328" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
+<rect class="pop" style="animation-delay:1.12s" x="342" y="121" width="11" height="11" rx="2" fill="#134e4a"/>
+<rect class="pop" style="animation-delay:1.16s" x="356" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
+<rect class="pop" style="animation-delay:1.20s" x="370" y="121" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.24s" x="384" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
+<rect class="pop" style="animation-delay:1.28s" x="398" y="121" width="11" height="11" rx="2" fill="#14b8a6"/>
+<rect class="pop" style="animation-delay:1.32s" x="412" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
+<rect class="pop" style="animation-delay:1.36s" x="426" y="121" width="11" height="11" rx="2" fill="#0f766e"/>
+<rect class="pop" style="animation-delay:1.40s" x="440" y="121" width="11" height="11" rx="2" fill="#5eead4"/>
+<rect class="pop" style="animation-delay:1.44s" x="454" y="121" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.48s" x="468" y="121" width="11" height="11" rx="2" fill="#134e4a"/>
+<rect class="pop" style="animation-delay:1.52s" x="482" y="121" width="11" height="11" rx="2" fill="#1c2128"/>
 <text x="506" y="132" font-size="12.5" fill="#d4d7dd">100 commits</text><text x="878" y="132" text-anchor="end" font-size="12" fill="#7d8590">today</text><text x="44" y="151" font-size="12.5" fill="#7d8590">⎿  glance : tendances GitHub et Hugging Face sur la page Veille</text></g>
 <g class="f" style="animation-delay:0.85s"><text x="24" y="178"><tspan fill="#5eead4" font-weight="bold">PitWall         </tspan><tspan fill="#7d8590">Rust</tspan></text>
-<rect x="300" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="314" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="328" y="167" width="11" height="11" rx="2" fill="#134e4a"/>
-<rect x="342" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="356" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="370" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="384" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="398" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="412" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="426" y="167" width="11" height="11" rx="2" fill="#134e4a"/>
-<rect x="440" y="167" width="11" height="11" rx="2" fill="#134e4a"/>
-<rect x="454" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="468" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="482" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.15s" x="300" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.19s" x="314" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.23s" x="328" y="167" width="11" height="11" rx="2" fill="#134e4a"/>
+<rect class="pop" style="animation-delay:1.27s" x="342" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.31s" x="356" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.35s" x="370" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.39s" x="384" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.43s" x="398" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.47s" x="412" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.51s" x="426" y="167" width="11" height="11" rx="2" fill="#134e4a"/>
+<rect class="pop" style="animation-delay:1.55s" x="440" y="167" width="11" height="11" rx="2" fill="#134e4a"/>
+<rect class="pop" style="animation-delay:1.59s" x="454" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.63s" x="468" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.67s" x="482" y="167" width="11" height="11" rx="2" fill="#1c2128"/>
 <text x="506" y="178" font-size="12.5" fill="#d4d7dd">6 commits</text><text x="878" y="178" text-anchor="end" font-size="12" fill="#7d8590">2 d ago</text><text x="44" y="197" font-size="12.5" fill="#7d8590">⎿  deploy: memory limits for trackmania (768m) and pitwall (128m)</text></g>
 <g class="f" style="animation-delay:1.00s"><text x="24" y="224"><tspan fill="#5eead4" font-weight="bold">VoxelPlace      </tspan><tspan fill="#7d8590">JavaScript</tspan></text>
-<rect x="300" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="314" y="213" width="11" height="11" rx="2" fill="#134e4a"/>
-<rect x="328" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="342" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="356" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="370" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="384" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="398" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="412" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="426" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="440" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="454" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="468" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
-<rect x="482" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.30s" x="300" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.34s" x="314" y="213" width="11" height="11" rx="2" fill="#134e4a"/>
+<rect class="pop" style="animation-delay:1.38s" x="328" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.42s" x="342" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.46s" x="356" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.50s" x="370" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.54s" x="384" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.58s" x="398" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.62s" x="412" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.66s" x="426" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.70s" x="440" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.74s" x="454" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.78s" x="468" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
+<rect class="pop" style="animation-delay:1.82s" x="482" y="213" width="11" height="11" rx="2" fill="#1c2128"/>
 <text x="506" y="224" font-size="12.5" fill="#d4d7dd">2 commits</text><text x="878" y="224" text-anchor="end" font-size="12" fill="#7d8590">11 d ago</text><text x="44" y="243" font-size="12.5" fill="#7d8590">⎿  plugin minecraft : le redessin ne repeint plus un pixel reçu pendant le rechargement [sk</text></g>
 </svg>
