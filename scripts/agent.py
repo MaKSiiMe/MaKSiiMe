@@ -14,21 +14,69 @@ from gh import activity_data, ago, esc, fr, icon, level, profile
 W = 900
 
 
+_uid = [0]
+
+# ── Animations en boucle ─────────────────────────────────────────────────────
+# Chaque carte rejoue sa séquence toutes les CYCLE secondes : apparition (2 à 3 s), état final
+# affiché, fondu vers le noir à la fin du cycle, puis on recommence. animation-delay ne valant que
+# pour le premier tour, chaque délai devient un palier en pourcentage d'une animation infinie.
+CYCLE = 14.0
+OUT = 95.5            # % du cycle où commence le fondu de fin
+_CSS = []
+
+
+def pct(t):
+    return min(100 * t / CYCLE, OUT - .1)
+
+
+def loop(frames, timing="ease", extra=""):
+    """Enregistre une animation infinie et renvoie le nom de sa classe."""
+    _uid[0] += 1
+    name = f"L{_uid[0]}"
+    _CSS.append(f"@keyframes {name}{{{frames}}}.{name}{{{extra}animation:{name} {CYCLE:g}s {timing} infinite}}")
+    return name
+
+
+def close():
+    """Fin d'un SVG : les règles d'animation enregistrées pendant sa construction, puis </svg>."""
+    css = "".join(_CSS)
+    _CSS.clear()
+    return (f"<style>{css}</style>" if css else "") + "</svg>"
+
+
 def svg_open(w, h, font, extra=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{font}" font-size="14">'
-            "<style>text{white-space:pre}.f{opacity:0;animation:fi .3s ease forwards}@keyframes fi{to{opacity:1}}"
+            "<style>text{white-space:pre}"
             ".blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}"
             ".pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}"
-            ".gone{animation:go .01s linear forwards}@keyframes go{to{opacity:0}}"
-            ".grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:gr .8s ease forwards}@keyframes gr{to{transform:scaleX(1)}}"
-            ".pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:po .35s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes po{to{transform:scale(1)}}"
             ".spin{display:inline-block;animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}"
-            "@keyframes dr{to{stroke-dashoffset:0}}"
             + extra + "</style>")
 
 
-def fade(d):
-    return f'class="f" style="animation-delay:{d:.2f}s"'
+def fade(d, dur=.3):
+    """Apparaît à d secondes, reste visible, s'efface en fin de cycle."""
+    return f'class="{loop(f"0%,{pct(d):.2f}%{{opacity:0}}{pct(d + dur):.2f}%,{OUT}%{{opacity:1}}100%{{opacity:0}}")}"'
+
+
+def window(t0, t1):
+    """Visible seulement entre t0 et t1 (secondes) à chaque cycle."""
+    a, b = pct(t0), pct(t1)
+    return f'class="{loop(f"0%,{a:.2f}%{{opacity:0}}{a + .01:.2f}%,{b:.2f}%{{opacity:1}}{b + .01:.2f}%,100%{{opacity:0}}", "linear")}"'
+
+
+def pop(d, dur=.35):
+    """Case qui surgit (léger rebond)."""
+    return f'class="{loop(f"0%,{pct(d):.2f}%{{transform:scale(0)}}{pct(d + dur):.2f}%,{OUT}%{{transform:scale(1)}}100%{{transform:scale(0)}}", "cubic-bezier(.3,1.4,.5,1)", "transform-box:fill-box;transform-origin:center;")}"'
+
+
+def grow(d, dur=.8):
+    """Barre qui se remplit de gauche à droite."""
+    return f'class="{loop(f"0%,{pct(d):.2f}%{{transform:scaleX(0)}}{pct(d + dur):.2f}%,{OUT}%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}", "ease", "transform-box:fill-box;transform-origin:left;")}"'
+
+
+def draw(d, length, dur=.25):
+    """Trait qui se dessine."""
+    return f'class="{loop(f"0%,{pct(d):.2f}%{{stroke-dashoffset:{length}}}{pct(d + dur):.2f}%,{OUT}%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:{length}}}", "ease", f"stroke-dasharray:{length};")}"'
 
 
 MONO = "'JetBrains Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace"
@@ -38,30 +86,20 @@ AG = {"bg": "#0f1115", "panel": "#171a21", "border": "#2a2f3a", "fg": "#d4d7dd",
       "title": "#ffffff", "accent": "#5eead4", "accent2": "#a78bfa", "ok": "#4ade80", "warn": "#fbbf24"}
 
 
-_uid = [0]
-
-
-def window(t0, t1):
-    """Style d'un élément visible seulement entre t0 et t1 (secondes)."""
-    return f'style="opacity:0;animation:fi .01s linear {t0:.2f}s forwards, go .01s linear {t1:.2f}s forwards"'
-
-
 def agent_user(y, text, d, cps=40):
     """La commande de l'utilisateur, tapée lettre par lettre : un cache de la couleur du fond
     glisse vers la droite par pas d'un caractère (CSS pur, steps())."""
     p = AG
-    _uid[0] += 1
-    u = _uid[0]
     n = len(text)
     cw = 8.4
     t = d + .15
     x0 = 34 + 2 * cw                      # après « › »
-    return (f'<style>.k{u}{{animation:k{u} {max(n / cps, .05):.2f}s steps({n}) {t:.2f}s forwards}}'
-            f'@keyframes k{u}{{to{{transform:translateX({n * cw:.1f}px)}}}}</style>'
-            f'<g {fade(d)}><rect x="20" y="{y - 17}" width="{W - 40}" height="26" rx="6" fill="{p["panel"]}"/>'
+    cover = loop(f"0%,{pct(t):.2f}%{{transform:translateX(0);animation-timing-function:steps({n},end)}}"
+                 f"{pct(t + max(n / cps, .05)):.2f}%,100%{{transform:translateX({n * cw:.1f}px)}}", "linear")
+    return (f'<g {fade(d)}><rect x="20" y="{y - 17}" width="{W - 40}" height="26" rx="6" fill="{p["panel"]}"/>'
             f'<rect x="20" y="{y - 17}" width="3" height="26" fill="{p["accent2"]}"/>'
             f'<text x="34" y="{y}"><tspan fill="{p["accent2"]}" font-weight="bold">› </tspan><tspan fill="{p["title"]}">{esc(text)}</tspan></text>'
-            f'<rect class="k{u}" x="{x0:.1f}" y="{y - 15}" width="{n * cw + 24:.1f}" height="22" fill="{p["panel"]}"/></g>')
+            f'<rect class="{cover}" x="{x0:.1f}" y="{y - 15}" width="{n * cw + 24:.1f}" height="22" fill="{p["panel"]}"/></g>')
 
 
 def agent_tool(y, call, arg, result, d, wait=.4):
@@ -74,23 +112,18 @@ def agent_tool(y, call, arg, result, d, wait=.4):
 
 
 def count_up(x, y, value, fmt, color, d, size=24):
-    """Un nombre qui défile jusqu'à sa valeur : 5 étapes, une seule animation par étape
-    (paliers en pourcentage), pour qu'aucune étape ne se superpose à la suivante."""
+    """Un nombre qui défile jusqu'à sa valeur en 5 étapes, à chaque cycle."""
     steps = [.12, .35, .6, .85, 1]
-    slot, n = .09, len(steps)
-    total = slot * n
-    _uid[0] += 1
-    u = _uid[0]
-    css, out = [], []
+    slot = .09
+    out = []
     for k, f in enumerate(steps):
-        a0, a1 = 100 * k / n, 100 * (k + 1) / n
-        if k < n - 1:
-            kf = f"0%,{a0:.2f}%{{opacity:0}}{a0 + .01:.2f}%,{a1 - .5:.2f}%{{opacity:1}}{a1 - .49:.2f}%,100%{{opacity:0}}"
+        t0 = d + k * slot
+        if k < len(steps) - 1:
+            cls = window(t0, t0 + slot - .005)
         else:
-            kf = f"0%,{a0:.2f}%{{opacity:0}}{a0 + .01:.2f}%,100%{{opacity:1}}"
-        css.append(f"@keyframes n{u}x{k}{{{kf}}}.n{u}x{k}{{opacity:0;animation:n{u}x{k} {total:.2f}s linear {d:.2f}s forwards}}")
-        out.append(f'<text class="n{u}x{k}" x="{x}" y="{y}" font-size="{size}" font-weight="bold" fill="{color}">{esc(fmt(round(value * f)))}</text>')
-    return "<style>" + "".join(css) + "</style>" + "".join(out)
+            cls = f'class="{loop(f"0%,{pct(t0):.2f}%{{opacity:0}}{pct(t0) + .01:.2f}%,{OUT}%{{opacity:1}}100%{{opacity:0}}", "linear")}"'
+        out.append(f'<text {cls} x="{x}" y="{y}" font-size="{size}" font-weight="bold" fill="{color}">{esc(fmt(round(value * f)))}</text>')
+    return "".join(out)
 
 
 P = dict(AG, err="#f87171", sky="#38bdf8", pink="#f472b6", slate="#94a3b8",
@@ -161,7 +194,7 @@ def card(h, body, header=False, foot=None):
     o.append(body)
     if foot:
         o.append(f'<text x="{W - 22}" y="{h - 12}" text-anchor="end" fill="{P["muted"]}" font-size="11.5">{esc(foot)}</text>')
-    o.append("</svg>")
+    o.append(close())
     return "\n".join(o)
 
 
@@ -200,7 +233,7 @@ def pill(cmd, glyph=None, ic=None):
     if ic:
         o.append(f'<image x="12" y="7" width="20" height="20" href="{icon(ic)}"/>')
         x = 40
-    o.append(f'<text x="{x}" y="22" fill="{P["accent"]}">{esc(cmd)}</text></svg>')
+    o.append(f'<text x="{x}" y="22" fill="{P["accent"]}">{esc(cmd)}</text>' + close())
     return "".join(o)
 
 
@@ -230,7 +263,7 @@ def stats(prof):
     for i, (_, c) in enumerate(days):
         k = i + off
         col, row = k // 7, k % 7
-        b.append(f'<rect class="pop" style="animation-delay:{1.4 + col * .035 + row * .01:.2f}s" x="{24 + col * 15}" y="{y + 12 + row * 15}" width="12" height="12" rx="2" fill="{P["levels"][level(c, peak)]}"/>')
+        b.append(f'<rect {pop(1.4 + col * .035 + row * .01)} x="{24 + col * 15}" y="{y + 12 + row * 15}" width="12" height="12" rx="2" fill="{P["levels"][level(c, peak)]}"/>')
     lx = 24 + 27 * 15 + 30
     b.append(f'<text {fade(1.3)} x="{lx}" y="{y}" fill="{P["muted"]}" font-size="12.5">languages · public repos</text>')
     cols = [P["accent"], P["warn"], P["pink"], P["sky"], P["accent2"]]
@@ -239,7 +272,7 @@ def stats(prof):
         bw = 210 * share / max(prof["langs"][0][1], .01)
         b.append(f'<text {fade(1.4 + i * .06)} x="{lx}" y="{yy}" font-size="13" fill="{P["fg"]}">{esc(n[:11])}</text>'
                  f'<rect x="{lx + 104}" y="{yy - 10}" width="210" height="11" rx="2" fill="{P["panel"]}"/>'
-                 f'<rect class="grow" style="animation-delay:{1.5 + i * .06:.2f}s" x="{lx + 104}" y="{yy - 10}" width="{bw:.1f}" height="11" rx="2" fill="{cols[i]}"/>'
+                 f'<rect {grow(1.5 + i * .06)} x="{lx + 104}" y="{yy - 10}" width="{bw:.1f}" height="11" rx="2" fill="{cols[i]}"/>'
                  f'<text {fade(1.8)} x="{lx + 330}" y="{yy}" font-size="12.5" fill="{P["muted"]}">{share * 100:.0f}%</text>')
     y += 12 + 7 * 15 + 18
     return card(y, "\n".join(b))
@@ -299,7 +332,7 @@ def project(pr, prof):
     for i, ic in enumerate(pr["stack"]):
         o.append(f'<image {fade(.8 + i * .05)} x="{18 + i * 28}" y="166" width="22" height="22" href="{icon(ic)}"/>')
     when = f"pushed {ago(r['pushedAt'])}" if r else "private · demo on request"
-    o.append(f'<text {fade(.9)} x="{w - 18}" y="182" text-anchor="end" font-size="11.5" fill="{P["muted"]}">{esc(when)}</text></svg>')
+    o.append(f'<text {fade(.9)} x="{w - 18}" y="182" text-anchor="end" font-size="11.5" fill="{P["muted"]}">{esc(when)}</text>' + close())
     return "\n".join(o)
 
 
@@ -333,7 +366,7 @@ def career(prof):
                  f'<text x="{24 + 13 * 8.4}" y="{y + 19}" font-size="12.5" fill="{P["muted"]}">{esc(det)}</text></g>')
         if i < len(CAREER) - 1:
             b.append(f'<line x1="29" y1="{y + 7}" x2="29" y2="{y + 30}" stroke="{P["accent2"]}" stroke-opacity=".6" '
-                     f'style="stroke-dasharray:23;stroke-dashoffset:23;animation:dr .25s ease {.9 + i * .2:.2f}s forwards"/>')
+                     f'{draw(.9 + i * .2, 23)}/>')
         y += 44
     return card(y - 4, "\n".join(b))
 
@@ -351,7 +384,7 @@ def now(act):
         b.append(f'<g {fade(.7 + i * .15)}><text x="24" y="{y}"><tspan fill="{P["accent"]}" font-weight="bold">{esc(d["name"].ljust(16))}</tspan>'
                  f'<tspan fill="{P["muted"]}">{esc(d["lang"])}</tspan></text>')
         for k, n in enumerate(d["days"]):
-            b.append(f'<rect class="pop" style="animation-delay:{1.0 + i * .15 + k * .04:.2f}s" x="{300 + k * 14}" y="{y - 11}" width="11" height="11" rx="2" fill="{P["levels"][level(n, peak)]}"/>')
+            b.append(f'<rect {pop(1.0 + i * .15 + k * .04)} x="{300 + k * 14}" y="{y - 11}" width="11" height="11" rx="2" fill="{P["levels"][level(n, peak)]}"/>')
         b.append(f'<text x="{300 + 14 * 14 + 10}" y="{y}" font-size="12.5" fill="{P["fg"]}">{d["total"]} commits</text>'
                  f'<text x="{W - 22}" y="{y}" text-anchor="end" font-size="12" fill="{P["muted"]}">{esc(d["when"])}</text>'
                  f'<text x="44" y="{y + 19}" font-size="12.5" fill="{P["muted"]}">⎿  {esc(d["msg"][:88])}</text></g>')
