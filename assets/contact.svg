@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="274" viewBox="0 0 900 274" font-family="'JetBrains Mono','Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="14"><style>text{white-space:pre}.f{opacity:0;animation:fi .3s ease forwards}@keyframes fi{to{opacity:1}}.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}.pulse{animation:pu 1.6s ease-in-out infinite}@keyframes pu{50%{opacity:.25}}.gone{animation:go .01s linear forwards}@keyframes go{to{opacity:0}}.grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:gr .8s ease forwards}@keyframes gr{to{transform:scaleX(1)}}.spin{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}</style>
+<rect x=".5" y=".5" width="899" height="273" rx="12" fill="#0f1115" stroke="#2a2f3a"/>
+<g class="f" style="animation-delay:0.10s"><rect x="20" y="17" width="860" height="26" rx="6" fill="#171a21"/><rect x="20" y="17" width="3" height="26" fill="#a78bfa"/><text x="34" y="34"><tspan fill="#a78bfa" font-weight="bold">› </tspan><tspan fill="#ffffff">/contact</tspan></text></g>
+<g class="f" style="animation-delay:0.40s"><text x="24" y="72"><tspan fill="#4ade80">● </tspan><tspan fill="#ffffff" font-weight="bold">Read</tspan><tspan fill="#7d8590">(contact.json)</tspan></text><text x="44" y="91" fill="#7d8590" font-size="13">⎿  open to work</text></g>
+<text class="f" style="animation-delay:0.70s" x="24" y="132"><tspan fill="#7d8590">status       </tspan><tspan fill="#4ade80">open to work</tspan></text>
+<text class="f" style="animation-delay:0.78s" x="24" y="155"><tspan fill="#7d8590">looking for  </tspan><tspan fill="#ffffff">CDD / CDI in AI / ML or software development</tspan></text>
+<text class="f" style="animation-delay:0.86s" x="24" y="178"><tspan fill="#7d8590">where        </tspan><tspan fill="#ffffff">Millau / Toulouse · on-site, hybrid or remote</tspan></text>
+<text class="f" style="animation-delay:0.94s" x="24" y="201"><tspan fill="#7d8590">languages    </tspan><tspan fill="#ffffff">French (native) · English (B1)</tspan></text>
+<text class="f" style="animation-delay:1.02s" x="24" y="224"><tspan fill="#7d8590">linkedin     </tspan><tspan fill="#38bdf8">linkedin.com/in/maxime-truel</tspan></text>
+<text class="f" style="animation-delay:1.10s" x="24" y="247"><tspan fill="#7d8590">email        </tspan><tspan fill="#38bdf8">maxime.truel@proton.me</tspan></text>
+<circle class="pulse" cx="245.2" cy="127" r="4.5" fill="#4ade80"/>
+</svg>
