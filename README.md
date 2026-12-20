@@ -1,110 +1,36 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=180&section=header&text=Maxime%20Truel&fontSize=72&animation=fadeIn&fontAlignY=35&desc=AI%2FML%20Student%20%7C%20Computer%20Vision%20%7C%20Real-time%20Systems&descAlignY=55&descAlign=50&descAlign=50&fontColor=ffffff" alt="Maxime Truel Header" width="100%"/>
-</div>
+<!-- Généré par scripts/agent.py (cartes dans assets/), régénéré chaque jour par .github/workflows/profile.yml. -->
+<a name="top"></a>
+<img src="assets/session.svg" width="100%"/>
 
-<div align="center">
+<a href="#stats"><img src="assets/pill-stats.svg" height="34"/></a> <a href="#stack"><img src="assets/pill-stack.svg" height="34"/></a> <a href="#projects"><img src="assets/pill-projects.svg" height="34"/></a> <a href="#architecture"><img src="assets/pill-architecture.svg" height="34"/></a> <a href="#career"><img src="assets/pill-career.svg" height="34"/></a> <a href="#now"><img src="assets/pill-now.svg" height="34"/></a> <a href="#contact"><img src="assets/pill-contact.svg" height="34"/></a>
 
-  <a href="https://www.linkedin.com/in/maxime-truel/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="https://github.com/MaKSiiMe" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  <a href="mailto:maxime.truel@proton.me">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
+<a name="stats"></a>
+<img src="assets/stats.svg" width="100%"/>
 
-  <br />
+<a name="stack"></a>
+<img src="assets/stack.svg" width="100%"/>
 
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&pause=1000&color=38BDF8&center=true&vCenter=true&width=760&lines=Building+practical+AI%2FML+and+Web3+projects;Focus+on+Computer+Vision+and+Real-time+Systems;Now+shipping+Rust%2C+RL+and+real-time+backends;Ex-intern+at+Manako+(SN44+on+Bittensor)" alt="Typing SVG" />
-  </a>
+<a name="projects"></a>
+<img src="assets/projects.svg" width="100%"/>
 
-</div>
+<a href="https://github.com/MaKSiiMe/PokemonBlueExperiments"><img src="assets/project-pokemonblue.svg" width="49%"/></a><a href="https://github.com/MaKSiiMe/VoxelPlace"><img src="assets/project-voxelplace.svg" width="49%"/></a>
+<a href="https://github.com/MaKSiiMe/PitWall"><img src="assets/project-pitwall.svg" width="49%"/></a><a href="https://github.com/MaKSiiMe/homelab"><img src="assets/project-homelab.svg" width="49%"/></a>
+<img src="assets/project-satisfactory.svg" width="49%"/>
 
----
+<a name="architecture"></a>
+<img src="assets/archi-homelab.svg" width="100%"/>
 
-## 🎯 Quick Overview
-**Internship**: ✅ Completed May–August 2026 at **Manako** (team behind **SN44/Score** on Bittensor)  
-**Status**: Open to work — looking for a full-time position  
-**Focus**: Computer vision, ML systems, Web3, and real-time applications  
-**Education**: Graduate of [Holberton School](https://www.holbertonschool.fr/) — [RNCP Level 6](https://www.francecompetences.fr/recherche/rncp/37873/)
+<a name="career"></a>
+<img src="assets/career.svg" width="100%"/>
 
----
+<a name="now"></a>
+<img src="assets/now.svg" width="100%"/>
 
-## 🔎 About Me
-I build **practical AI/ML tools** with a focus on computer vision, automation, and real-time systems. I care about shipping projects that are understandable, testable, and documented well enough for other developers to reuse.
+<a name="contact"></a>
+<img src="assets/contact.svg" width="100%"/>
 
-**What I spend time on now:**
-- 🤖 **Machine Learning & AI** — Reinforcement learning, computer vision, time-series models (LSTM → ONNX), and deployment-oriented experiments
-- ⛓️ **Web3 & real-time systems** — Bittensor tooling, trading-bot experiments, WebSocket-based architecture, backend orchestration, and state sync
-- 🦀 **Systems programming** — A Rust game-server controller (PitWall), after years of C at Holberton
-- 🏠 **Home Lab** — Self-hosting my projects on a Debian server (Docker, Portainer, Redis) and testing new infrastructure setups
+<a href="https://www.linkedin.com/in/maxime-truel/"><img src="assets/btn-linkedin.svg" height="34"/></a> <a href="mailto:maxime.truel@proton.me"><img src="assets/btn-mail.svg" height="34"/></a> <a href="https://github.com/MaKSiiMe"><img src="assets/btn-github.svg" height="34"/></a>
 
-<details>
-<summary>📌 <b>Recent Activity Log</b> (Click to expand)</summary>
-<br/>
+<img src="assets/end.svg" width="100%"/>
 
-Automatically updated from my public GitHub activity.
-
-<!-- ACTIVITY:START -->
-- Dec 17, 2026 — Delete [🔥 MaKSiiMe/PitWall](https://github.com/MaKSiiMe/PitWall)
-- Dec 17, 2026 — 🔀 PR [🔥 MaKSiiMe/PitWall](https://github.com/MaKSiiMe/PitWall)
-- Dec 17, 2026 — Delete [🔥 MaKSiiMe/homelab](https://github.com/MaKSiiMe/homelab)
-- Dec 17, 2026 — 📤 Pushed [🔥 MaKSiiMe/homelab](https://github.com/MaKSiiMe/homelab)
-- Dec 16, 2026 — Watch [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs)
-- Dec 16, 2026 — ⭐ Starred [HolyArrs/HolyArrs](https://github.com/HolyArrs/HolyArrs)
-- Dec 15, 2026 — ⭐ Starred [affaan-m/ECC](https://github.com/affaan-m/ECC)
-<!-- ACTIVITY:END -->
-
-</details>
-
----
-
-## 🧰 Tech Stack
-
-| What I build | Main tools |
-| :--- | :--- |
-| **Computer vision & ML experiments** | Python, PyTorch, Stable-Baselines3, ONNX, TensorFlow, OpenCV, Scikit-learn |
-| **Real-time backends & APIs** | FastAPI, Flask, Fastify, Redis, Socket.io, WebSocket |
-| **Interactive web apps** | React, Next.js, TypeScript, PixiJS |
-| **Data, infra & operations** | PostgreSQL, SQLite, MongoDB, Docker, Portainer, GitHub Actions, Linux, Git |
-| **Systems & scripting fundamentals** | Rust, C, Bash/Shell, JavaScript |
-
----
-
-## 🤝 What I'm Looking For
-
-- **A full-time position** in AI/ML, computer vision, or applied distributed systems.
-- **Mission types:** model prototyping, real-time backend engineering, and production-oriented experimentation.
-- **Work setup:** South of France preferred, open to hybrid/remote depending on the team.
-
----
-
-## 🚀 Projects Lab
-
-### 🎯 Main Projects
-| Project | Description | Stack |
-| :--- | :--- | :--- |
-| **[Pokémon Blue AI Agent](https://github.com/MaKSiiMe/PokemonBlueExperiments)** | Modular RL + CV agent for Pokémon Blue: a hybrid observation space (screen pixels + visit map + RAM) trained with MaskablePPO and a CNN+GRU policy. **Result:** a scripted baseline reaches 4 badges (Erika) in 8/8 runs; the end-to-end RL run to the first badge is in training. | `Python` `PyTorch` `Stable-Baselines3` `PyBoy` |
-| **[VoxelPlace](https://github.com/MaKSiiMe/VoxelPlace)** | Real-time collaborative pixel canvas playable from browser and Minecraft, with synchronized state across clients and server. **Result:** one shared canvas synchronized across **2 client environments** (web + Minecraft), 298 passing tests. | `Next.js` `Fastify` `Socket.io` `Redis` `PostgreSQL` `TypeScript` `Java` |
-| **[PitWall](https://github.com/MaKSiiMe/PitWall)** | Trackmania 2020 dedicated-server controller for cups, LAN events and team matches: hot format switching, a TOML-driven cup engine, live in-game UI, web dashboard. Tested against an in-process fake server. | `Rust` `SQLite` `htmx` `Lua` `Docker` |
-| **[WikiMastered](https://github.com/MaKSiiMe/WikiMastered)** | Headless Dockerized bot for the WikiMasters card game: independent workers (auction sniper, inventory, collection, achievements, value scan) that talk to the site's JSON routes and report to Discord. Dry-run by default. | `Python` `httpx` `SQLite` `Docker` |
-
-
----
-
-## 🧭 Current Focus & Learning
-- **AI/ML Foundations:** Linear algebra, calculus, CNNs, reinforcement learning, and model evaluation.
-- **Applied Engineering:** Building end-to-end projects that combine ML, Web3 components, and real-time backend systems — now with more Rust.
-- **Community & Events:** Chiliz Hackathon (Sport x Blockchain), Proof of Talk, VivaTech.
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=MaKSiiMe&theme=github_dark" width="100%" alt="GitHub Profile Summary" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=MaKSiiMe&theme=github_dark" height="170" alt="Repositories by Language" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=MaKSiiMe&theme=github_dark" height="170" alt="Most Commit Language" />
-</div>
+<p align="right"><sub>Cards regenerated daily by GitHub Actions · <a href="#top">↑ top</a></sub></p>
